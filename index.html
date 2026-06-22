@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Happy Birthday ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --pink:#ff4f8b;
+    --pink-light:#ff8fb8;
+    --bg:#0d0d17;
+    --glass:rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.4;
+    animation:float 15s infinite ease-in-out;
+}
+
+.c1{
+    width:300px;
+    height:300px;
+    background:#ff4f8b;
+    top:-100px;
+    left:-100px;
+}
+
+.c2{
+    width:350px;
+    height:350px;
+    background:#6c63ff;
+    right:-100px;
+    top:30%;
+}
+
+.c3{
+    width:250px;
+    height:250px;
+    background:#00c2ff;
+    bottom:-80px;
+    left:20%;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(40px) translateX(20px);
+    }
+}
+
+/* Intro */
+
+#intro{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+#intro h1{
+    font-size:clamp(2.2rem,8vw,4.5rem);
+    margin-bottom:20px;
+}
+
+#intro p{
+    opacity:.8;
+    margin-bottom:30px;
+    max-width:500px;
+}
+
+.start-btn{
+    background:linear-gradient(135deg,var(--pink),#ff77aa);
+    border:none;
+    color:white;
+    padding:18px 36px;
+    border-radius:999px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#content{
+    display:none;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+}
+
+.glass{
+    background:var(--glass);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:30px;
+    padding:30px;
+}
+
+.hero h1{
+    font-size:clamp(3rem,12vw,6rem);
+}
+
+.hero h2{
+    margin-top:10px;
+    color:var(--pink-light);
+    font-weight:400;
+}
+
+/* Message */
+
+.message{
+    max-width:900px;
+    margin:50px auto;
+    padding:30px;
+}
+
+.message .glass{
+    line-height:2;
+    font-size:clamp(1rem,3vw,1.15rem);
+}
+
+/* Gallery */
+
+.gallery{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.photo{
+    overflow:hidden;
+    border-radius:24px;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    padding:80px 20px 100px;
+}
+
+.footer h3{
+    font-size:1.8rem;
+}
+
+/* Fade */
+
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1.2s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Confetti */
+
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<section id="intro">
+
+    <h1>🎁 A Little Surprise For You</h1>
+
+    <p>
+        Someone wanted to make your day a little more special.
+    </p>
+
+    <button class="start-btn" onclick="startExperience()">
+        Open Your Gift ❤️
+    </button>
+
+</section>
+
+<div id="content">
+
+    <section class="hero fade">
+
+        <div class="glass">
+
+            <h1>🎂 Happy Birthday 🎂</h1>
+
+            <h2>To Someone Truly Amazing</h2>
+
+        </div>
+
+    </section>
+
+    <section class="message fade">
+
+        <div class="glass">
+
+            <p>
+
+            Today is your day.
+
+            A day to celebrate every smile you've shared,
+            every challenge you've overcome,
+            every dream you've chased,
+            and every beautiful memory you've created.
+
+            You are stronger than you realize,
+            kinder than you know,
+            and more appreciated than words can ever express.
+
+            I hope this new year of your life brings exciting adventures,
+            meaningful moments,
+            genuine happiness,
+            and countless reasons to smile.
+
+            May every goal move closer,
+            every wish find its way to reality,
+            and every day remind you how special you truly are.
+
+            Thank you for being exactly who you are.
+
+            Never stop dreaming.
+            Never stop shining.
+            Never stop being you.
+
+            Happy Birthday ❤️
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="gallery fade">
+
+        <div class="photo glass">
+            <img src="photo1.jpg" alt="">
+        </div>
+
+        <div class="photo glass">
+            <img src="photo2.jpg" alt="">
+        </div>
+
+        <div class="photo glass">
+            <img src="photo3.jpg" alt="">
+        </div>
+
+    </section>
+
+    <section class="footer fade">
+
+        <h3>With Love ❤️</h3>
+
+        <p>Your Name</p>
+
+    </section>
+
+</div>
+
+<audio id="music" loop playsinline>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function startExperience(){
+
+    document.getElementById('intro').style.display='none';
+    document.getElementById('content').style.display='block';
+
+    const music=document.getElementById('music');
+
+    music.play().catch(()=>{});
+
+    revealElements();
+    startConfetti();
+}
+
+function revealElements(){
+
+    const elements=document.querySelectorAll('.fade');
+
+    elements.forEach((el,index)=>{
+
+        setTimeout(()=>{
+            el.classList.add('show');
+        },index*500);
+
+    });
+
+}
+
+/* Confetti */
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+let confetti=[];
+
+function startConfetti(){
+
+    for(let i=0;i<180;i++){
+
+        confetti.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*5+2,
+            vx:(Math.random()-0.5),
+            vy:Math.random()*2+1
+        });
+    }
+
+    animate();
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    confetti.forEach(p=>{
+
+        ctx.beginPath();
+
+        ctx.fillStyle=[
+            "#ff4f8b",
+            "#ffd166",
+            "#06d6a0",
+            "#118ab2",
+            "#ffffff"
+        ][Math.floor(Math.random()*5)];
+
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+        ctx.fill();
+
+        p.y+=p.vy;
+        p.x+=p.vx;
+
+        if(p.y>canvas.height){
+            p.y=-10;
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+}
+
+</script>
+
+</body>
+</html>
